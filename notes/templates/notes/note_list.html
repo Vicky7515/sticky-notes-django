@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Sticky Notes</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'notes/style.css' %}">
+</head>
+<body>
+    <h1>My Sticky Notes</h1>
+
+    <a href="{% url 'note_create' %}">Create a New Note</a>
+
+    {% for note in notes %}
+        <div>
+            <h2>{{ note.title }}</h2>
+            <p>{{ note.content }}</p>
+
+            <a href="{% url 'note_update' note.pk %}">Edit</a>
+            <a href="{% url 'note_delete' note.pk %}">Delete</a>
+        </div>
+    {% empty %}
+        <p>You have no notes yet.</p>
+    {% endfor %}
+</body>
+</html>
